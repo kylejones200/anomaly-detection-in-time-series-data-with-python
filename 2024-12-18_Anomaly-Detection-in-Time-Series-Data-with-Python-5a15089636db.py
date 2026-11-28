@@ -7,13 +7,14 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import signalplot
 import torch
 import torch.nn as nn
 from sklearn.ensemble import IsolationForest
 from sklearn.preprocessing import MinMaxScaler
 from statsmodels.tsa.seasonal import STL
 from torch.utils.data import DataLoader, TensorDataset
+
+plt.style.use(Path(__file__).with_name("article.mplstyle"))
 
 logger = logging.getLogger(__name__)
 logging.basicConfig(
@@ -126,7 +127,6 @@ def plot_results(
 
 
 torch.manual_seed(42)
-signalplot.apply(font_family="serif")
 
 
 @dataclass
@@ -257,7 +257,7 @@ def main(plot: bool = False):
             vals = s.reindex(ts_anom).values
             plt.scatter(ts_anom, vals, color="red", s=24, label="AE anomaly")
         plt.legend()
-        signalplot.save("eia_anomaly_autoencoder.png")
+        plt.savefig("eia_anomaly_autoencoder.png")
         # Also show error time series
         plt.figure(figsize=(10, 3))
         plt.plot(err_s.index, err_s.values, label="Recon error")
@@ -269,7 +269,7 @@ def main(plot: bool = False):
             label="threshold",
         )
         plt.legend()
-        signalplot.save("eia_anomaly_autoencoder_error.png")
+        plt.savefig("eia_anomaly_autoencoder_error.png")
 
 
 if __name__ == "__main__":
